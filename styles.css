@@ -1,0 +1,305 @@
+:root {
+    --bg-color: #020b1c;
+    /* Deep dark blue */
+    --card-bg: rgba(13, 22, 41, 0.7);
+    --text-main: #ffffff;
+    --text-muted: #8b9bb4;
+    --accent-blue: #3b82f6;
+    --accent-red: #ef4444;
+    /* Adjust to match the orange-red in image */
+    --font-family: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 30%, #0f1e3b 0%, #020b1c 60%);
+    font-family: var(--font-family);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Prevent scroll if possible, like a dashboard */
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 3rem;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.logo {
+    height: auto;
+    /* Adjust based on actual logo size */
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    /* Green */
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.status-text {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding-top: 60px;
+    /* Space for character */
+}
+
+.hero-center {
+    position: relative;
+    /* z-index: 1; */
+}
+
+.character-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.character-img {
+    height: auto;
+    margin-bottom: -35px;
+    /* Approximate size */
+    object-fit: contain;
+    /* z-index: 2; */
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+.bottom-section {
+    width: 100%;
+    border: 1px solid transparent;
+    border-top-right-radius: 100px;
+    flex: 1;
+    background: rgba(13, 22, 41, 0.9);
+    backdrop-filter: blur(10px);
+    border-top-left-radius: 100px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    align-items: center;
+    box-shadow: inset 0px 4px 20px rgb(53 53 53 / 50%), inset 0px 1px 2px rgba(255, 255, 255, 0.1);
+    ;
+}
+
+/* Crosshair lines */
+.crosshair {
+    position: absolute;
+    background-color: #3b82f6;
+    /* Blueish line */
+    opacity: 0.5;
+    z-index: 1;
+}
+
+
+
+/* Cards Section */
+.cards-container {
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 2rem;
+    z-index: 2;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.card {
+    flex: 1;
+    background: rgba(13, 22, 41, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    /* Important to clip the rotating gradient */
+}
+
+/* The rotating border element */
+.card::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    top: -25%;
+    left: -25%;
+    animation: rotate 4s linear infinite;
+    z-index: -2;
+}
+
+/* Specific Colors for the Rotating Gradient */
+.card-blue::before {
+    background: conic-gradient(from 0deg,
+            transparent 0%,
+            rgba(59, 130, 246, 0.1) 20%,
+            rgba(59, 130, 246, 0.8) 50%,
+            /* The moving "tip" */
+            rgba(59, 130, 246, 0.1) 80%,
+            transparent 100%);
+}
+
+.card-red::before {
+    background: conic-gradient(from 0deg,
+            transparent 0%,
+            rgba(239, 68, 68, 0.1) 20%,
+            rgba(239, 68, 68, 0.8) 50%,
+            /* The moving "tip" */
+            rgba(239, 68, 68, 0.1) 80%,
+            transparent 100%);
+}
+
+/* The inner mask - This creates the "border" by covering the center */
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    /* This controls the border thickness */
+    background: rgba(13, 22, 41, 1);
+    /* Matches card background, fully opaque to hide center */
+    border-radius: 19px;
+    z-index: -1;
+}
+
+/* Stagger the animation for the second card */
+.card:nth-child(2) {
+    animation-delay: 2s;
+}
+
+.card-blue {
+    border-left: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.card-red {
+    border-left: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.card-subtitle {
+    display: block;
+    font-size: 0.75rem;
+    color: #3b82f6;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.card-red .card-subtitle {
+    color: #ef4444;
+}
+
+.card-title {
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: white;
+    max-width: 80%;
+}
+
+.card-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: background 0.3s ease;
+    margin-top: auto;
+}
+
+.btn-blue {
+    background: #3b82f6;
+}
+
+.btn-blue:hover {
+    background: #2563eb;
+}
+
+.btn-red {
+    background: #ea580c;
+    /* Slightly orange-red */
+}
+
+.btn-red:hover {
+    background: #c2410c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cards-container {
+        flex-direction: column;
+        height: auto;
+        padding-bottom: 2rem;
+    }
+
+    .card {
+        height: auto;
+        min-height: 250px;
+    }
+
+    .character-img {
+        height: 250px;
+    }
+
+    body {
+        overflow-y: auto;
+        height: auto;
+    }
+}
