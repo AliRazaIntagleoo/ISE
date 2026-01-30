@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intagleo Systems - Instant Quote</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="quote.css">
+</head>
+
+<body>
+    <div class="split-container">
+        <!-- Left Side -->
+        <div class="left-panel">
+            <a href="index.html" class="back-link">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                Back
+            </a>
+
+            <div class="avatar-container">
+                <img src="./assets/images/hero.png" alt="AI Character" class="avatar-img">
+            </div>
+        </div>
+
+        <!-- Right Side -->
+        <div class="right-panel">
+            <div class="status-indicator-wrapper">
+                <div class="status-indicator">
+                    <span class="dot"></span>
+                    <span class="status-text">SYSTEM ONLINE</span>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h1 class="form-title">Let's sign an NDA first so that you and I can speak freely</h1>
+                <a href="#" class="nda-link">Standard Mutual NDA</a>
+
+                <form class="quote-form">
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input type="email" id="email" placeholder="email@intagleo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Company*</label>
+                        <input type="text" id="company" placeholder="Company name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signature">Your Signature*</label>
+                        <input type="text" id="signature" class="signature-input">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">
+                            Submit
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+
+                        <a href="dashboard.html" class="skip-link">
+                            Skip
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,216 @@
+/* Quote Page Specific Styles */
+
+body {
+    overflow: hidden;
+    /* Prevent scrolling for the split view */
+}
+
+.split-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Left Panel */
+.left-panel {
+    flex: 1;
+    position: relative;
+    background: radial-gradient(circle at 50% 50%, #0f1e3b 0%, #020b1c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-link {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.back-link:hover {
+    opacity: 1;
+}
+
+.avatar-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.avatar-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 50px rgba(59, 130, 246, 0.2));
+}
+
+/* Right Panel */
+.right-panel {
+    flex: 1;
+    background: #0E1627;
+    /* Very dark background */
+    border-top-left-radius: 40px;
+    border-bottom-left-radius: 40px;
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    margin-left: -20px;
+    /* Overlap slightly */
+}
+
+.status-indicator-wrapper {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+}
+
+.form-title {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+    max-width: 600px;
+}
+
+.nda-link {
+    display: inline-block;
+    color: var(--accent-blue);
+    text-decoration: none;
+    margin-bottom: 3rem;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--accent-blue);
+    padding-bottom: 2px;
+}
+
+.quote-form {
+    max-width: 500px;
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    color: white;
+    font-size: 1rem;
+    font-family: var(--font-family);
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.signature-input {
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+}
+
+.signature-input:focus {
+    border-color: var(--accent-blue) !important;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3rem;
+}
+
+.submit-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-family);
+    transition: background 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: #2563eb;
+}
+
+.skip-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.skip-link:hover {
+    opacity: 1;
+}
+
+@media (max-width: 900px) {
+    .split-container {
+        flex-direction: column;
+        height: auto;
+        overflow-y: auto;
+    }
+
+    .left-panel {
+        padding: 4rem 2rem;
+        min-height: 40vh;
+    }
+
+    .right-panel {
+        padding: 3rem 2rem;
+        border-top-left-radius: 30px;
+        border-top-right-radius: 30px;
+        border-bottom-left-radius: 0;
+        margin-left: 0;
+        margin-top: -30px;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+    }
+}
